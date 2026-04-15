@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Site — Home</title>
+  <meta name="description" content="A clean, responsive single-file example website." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#38bdf8; --glass: rgba(255,255,255,0.03);
+      --radius:12px; --container:1100px; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071022 0%,var(--bg) 100%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--container);margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#04203a}
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-link{color:var(--muted);font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--accent),#7c3aed);padding:10px 14px;border-radius:10px;font-weight:700;color:#04203a}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:64px 0}
+    .hero h1{font-size:clamp(28px,4.5vw,44px);margin:0 0 12px}
+    .hero p{color:var(--muted);line-height:1.6}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Features grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:42px 0}
+    .feature{padding:18px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:8px 0}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      nav{display:none}
+      .mobile-nav-toggle{display:block}
+      .features{grid-template-columns:1fr}
+      .container{padding:18px}
+    }
+
+    .mobile-nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px}
+    .mobile-menu{display:none;margin-top:12px}
+    .mobile-menu.open{display:block}
+
+    /* Simple form */
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);font-weight:700;color:#04203a;border:none;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:800">SimpleSite</div>
+          <div style="font-size:12px;color:var(--muted)">Clean • Responsive • Single file</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get started</a>
+      </nav>
+
+      <button class="mobile-nav-toggle" aria-expanded="false" id="menuToggle">☰</button>
+    </header>
+
+    <div class="mobile-menu card" id="mobileMenu">
+      <a class="nav-link" href="#features">Features</a><br>
+      <a class="nav-link" href="#pricing">Pricing</a><br>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Build something simple, beautiful, and accessible.</h1>
+          <p class="muted">This is a single-file template you can copy, tweak, and use for small projects, portfolios, or quick prototypes. It’s responsive, lightweight, and intentionally minimal.</p>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="#contact">Start free</a>
+            <a class="nav-link" href="#features" style="align-self:center">See features →</a>
+          </div>
+
+          <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap">
+            <div class="card" style="padding:12px;min-width:140px">Free forever • Deploy anywhere</div>
+            <div class="card" style="padding:12px;min-width:140px">No build step • Single HTML file</div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Quick example</h3>
+          <p class="muted">Use this panel to show a screenshot, list of offerings, or links to your work. It’s a handy place for quick CTA or social links.</p>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="nav-link" href="#">GitHub</a>
+            <a class="nav-link" href="#">Docs</a>
+            <a class="nav-link" href="#">Blog</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features">
+        <h2>Features</h2>
+        <div class="features">
+          <div class="feature card">
+            <strong>Responsive</strong>
+            <p class="muted">Mobile-first layout that adapts to any screen size.</p>
+          </div>
+          <div class="feature card">
+            <strong>Accessible</strong>
+            <p class="muted">Clear contrasts, large tap targets, and semantic HTML.</p>
+          </div>
+          <div class="feature card">
+            <strong>Easy to customize</strong>
+            <p class="muted">Tweak colors, fonts, and sections in one file.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Pricing</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <div class="card" style="flex:1;min-width:220px">
+            <h3>Free</h3>
+            <p class="muted">Perfect for prototypes and personal projects.</p>
+            <div style="margin-top:12px"><strong>0$/mo</strong></div>
+          </div>
+          <div class="card" style="flex:1;min-width:220px">
+            <h3>Pro</h3>
+            <p class="muted">For professionals requiring more features and support.</p>
+            <div style="margin-top:12px"><strong>$9/mo</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <h2>Contact</h2>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px;align-items:start">
+          <form class="card" style="padding:18px" onsubmit="event.preventDefault();submitForm();" id="contactForm">
+            <label for="name">Name</label>
+            <input id="name" placeholder="Your name" required />
+
+            <label for="email" style="margin-top:12px">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+
+            <label for="message" style="margin-top:12px">Message</label>
+            <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn">Send message</button>
+              <button type="reset" class="nav-link" style="background:transparent;border:none">Reset</button>
+            </div>
+
+            <div id="formResult" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+          </form>
+
+          <div class="card">
+            <h3 style="margin-top:0">Contact info</h3>
+            <p class="muted">Email: hello@example.com<br>Location: Remote</p>
+            <p class="muted">Or</p>
+            <p class="muted">Follow on social media for updates and announcements.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="muted">© SimpleSite — Built with ❤️</div>
+        <div class="muted">Made for quick demos • Single HTML file</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', ()=>{
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Fake form submission
+    function submitForm(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const result = document.getElementById('formResult');
+      if(!name||!email||!msg){ result.textContent = 'Please complete all fields.'; return; }
+      result.textContent = 'Thanks — your message was sent (demo).';
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
